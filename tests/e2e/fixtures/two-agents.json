@@ -1,0 +1,152 @@
+{
+  "_owners": {
+    "note": "The e2e specs share one server, so every hired name must be unique across ALL specs. Scripted names below go to the first employee hired with that name.",
+    "m2-collaboration.spec.ts": ["Ada", "Ben"],
+    "m3-hq.spec.ts": ["Hana", "Ivo", "Juno", "Kira", "Leo", "Maren", "Nadia"],
+    "m3-inspector.spec.ts": ["Quin"],
+    "m4-comms.spec.ts": ["Mina", "Noor"],
+    "m4-org.spec.ts": ["Orla", "Bram", "Cleo"],
+    "m4-meetings.spec.ts": ["Petra", "Rafael", "Sunniva"],
+    "m4-knowledge.spec.ts": ["Talia"],
+    "m4-studio.spec.ts": ["Ulric", "@hire (the Hire with AI proposal: Wren)"],
+    "m5-projects.spec.ts": ["Vega"],
+    "m5-workflows.spec.ts": ["Xavi", "Yara", "Zeno"],
+    "m7-stop-all.spec.ts": ["Tamsin"],
+    "w-wave-d-ui.spec.ts": ["Wanda", "Wilma"],
+    "w-approval-dock.spec.ts": ["Wendy"],
+    "w-office-speech.spec.ts": ["Sol", "Tove"],
+    "m7-restart.spec.ts": "runs on its own server (port 4392) with fixtures/restart.json",
+    "m6-demo-wizard.spec.ts": "runs on its own server (port 4393 by default, fresh data dir); hires Ines, who is not scripted"
+  },
+  "@hire": [
+    [{ "text": "{\"name\": \"Wren\", \"title\": \"Release tester\", \"role\": \"Tests every release of the web app and files clear bug reports\", \"department\": \"Quality\", \"instructions\": \"Test the main flows before each release. Write one bug report per problem.\", \"permissionProfile\": \"builder\", \"autonomy\": \"assisted\", \"skills\": [\"Kestrel release checklist\"]}" }]
+  ],
+  "Tamsin": [
+    [
+      { "text": "Working on it, this will take a while." },
+      { "delayMs": 120000 },
+      { "text": "Finished." }
+    ]
+  ],
+  "Xavi": [
+    [
+      { "delayMs": 150 },
+      { "tool": "report_completion", "args": { "taskId": "{{task:latest}}", "summary": "Wrote the release notes draft." } }
+    ]
+  ],
+  "Wanda": [
+    [
+      { "delayMs": 150 },
+      { "tool": "report_completion", "args": { "taskId": "{{task:latest}}", "summary": "Drafted the agenda.", "evidence": [{ "kind": "file_change", "summary": "agenda.md" }] } }
+    ]
+  ],
+  "Wendy": [
+    [
+      { "delayMs": 150 },
+      { "tool": "write_file", "args": { "path": "dock.md", "content": "approval stays pending\n" } }
+    ]
+  ],
+  "Yara": [
+    [
+      { "delayMs": 150 },
+      { "tool": "report_completion", "args": { "taskId": "{{task:latest}}", "summary": "Checked the draft against the changelog." } }
+    ]
+  ],
+  "Zeno": [
+    [
+      { "delayMs": 150 },
+      { "tool": "report_completion", "args": { "taskId": "{{task:latest}}", "summary": "Published the notes." } }
+    ]
+  ],
+  "Vega": [
+    [
+      { "delayMs": 200 },
+      { "tool": "write_file", "args": { "path": "checkout.md", "content": "# Checkout\n\nPay with one click.\n" } },
+      { "tool": "commit_work", "args": { "message": "feat: describe the checkout" } },
+      { "tool": "report_completion", "args": { "taskId": "{{task:latest}}", "summary": "Wrote checkout.md and committed it.", "evidence": [{ "kind": "file_change", "summary": "checkout.md" }] } },
+      { "text": "Committed checkout.md on my branch." }
+    ]
+  ],
+  "Ada": [
+    [
+      { "delayMs": 300 },
+      { "tool": "send_message", "args": { "to": "{{employee:Ben}}", "type": "request", "body": "Hi Ben, please write notes.md with our launch checklist." } },
+      { "text": "I asked Ben to write the launch notes." }
+    ],
+    [
+      { "delayMs": 300 },
+      { "tool": "report_completion", "args": { "taskId": "{{task:latest}}", "summary": "Ben wrote notes.md with the launch checklist.", "evidence": [{ "kind": "file_change", "summary": "notes.md written by Ben" }] } },
+      { "text": "Reported the task as done." }
+    ],
+    [
+      { "text": "Working on it, this will take a while." },
+      { "delayMs": 120000 },
+      { "text": "Finished." }
+    ]
+  ],
+  "Sol": [
+    [
+      { "delayMs": 300 },
+      { "tool": "send_message", "args": { "to": "{{employee:Tove}}", "type": "request", "body": "Tove, can you check the launch checklist?" } },
+      { "text": "Asked Tove." }
+    ]
+  ],
+  "Tove": [
+    [{ "text": "On it." }]
+  ],
+  "Ben": [
+    [
+      { "delayMs": 300 },
+      { "tool": "write_file", "args": { "path": "notes.md", "content": "# Launch checklist\n\n- Ship it\n" } },
+      { "tool": "send_message", "args": { "to": "{{employee:Ada}}", "threadId": "{{thread:latest}}", "body": "Done: notes.md is written." } },
+      { "text": "Wrote notes.md and told Ada." }
+    ]
+  ],
+  "Hana": [
+    [{ "tool": "read_file", "args": { "path": "README.md" } }, { "delayMs": 600000 }]
+  ],
+  "Ivo": [
+    [
+      { "tool": "set_task_status", "args": { "taskId": "{{task:latest}}", "status": "blocked", "note": "Waiting for access to the sales data." } },
+      { "tool": "read_file", "args": { "path": "notes.md" } },
+      { "delayMs": 600000 }
+    ]
+  ],
+  "Juno": [
+    [{ "tool": "query_knowledge", "args": { "query": "pricing history" } }, { "delayMs": 600000 }]
+  ],
+  "Quin": [
+    [
+      { "tool": "list_dir", "args": { "path": "." } },
+      { "tool": "read_file", "args": { "path": "missing-report.md" } },
+      { "text": "Checked the workspace; the report file does not exist yet." }
+    ]
+  ],
+  "Mina": [
+    [
+      { "delayMs": 300 },
+      { "tool": "send_message", "args": { "to": "{{employee:Noor}}", "type": "request", "body": "Noor, the quarterly zebra figures are ready for the board pack." } },
+      { "text": "I sent Noor the zebra note." }
+    ]
+  ],
+  "Talia": [
+    [
+      { "tool": "query_knowledge", "args": { "query": "quokka onboarding" } },
+      { "tool": "remember", "args": { "title": "Quokka onboarding habit", "body": "Always send new hires the quokka checklist on day one." } },
+      { "text": "Looked up the policy and saved a note." }
+    ]
+  ],
+  "Petra": [
+    [{ "delayMs": 200 }, { "text": "Lisbon in March gives us a full quarter before the summer." }],
+    [{ "delayMs": 200 }, { "text": "March it is; Rafael should own the hiring plan. [CONSENSUS]" }],
+    [{ "text": "{\"summary\":\"Petra, Rafael and Sunniva agreed to open the Lisbon office in March.\",\"decisions\":[\"Open the Lisbon office in March\"],\"disagreements\":[\"Whether to hire locally or relocate staff\"],\"actionItems\":[{\"title\":\"Draft the Lisbon hiring plan\",\"ownerName\":\"Rafael\"}]}" }]
+  ],
+  "Rafael": [
+    [{ "delayMs": 200 }, { "text": "March works if we start hiring now; I can draft the plan." }],
+    [{ "delayMs": 200 }, { "text": "Agreed on March. I will draft the hiring plan." }]
+  ],
+  "Sunniva": [
+    [{ "delayMs": 200 }, { "text": "I would rather relocate two people first, then hire locally." }],
+    [{ "delayMs": 200 }, { "text": "I still prefer relocating first, but March is fine." }]
+  ]
+}

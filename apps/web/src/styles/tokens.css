@@ -1,0 +1,104 @@
+/*
+ * Simployees design tokens. The one source of colour, type, spacing, radius and motion values.
+ * Dealt with the design-taste-frontend skill: palette "soot-pale-lime" (software, dark),
+ * pairing "host" (Host Grotesk + JetBrains Mono), radius "sharp". See README.md section 20.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Palette, as dealt (keep these six as printed) */
+  --p-bg: #0f0f0f;
+  --p-surface: #1a1a1a;
+  --p-ink: #ffffff;
+  --p-muted: #8f8f8f;
+  --p-accent: #dafa9c;
+  --p-accent-ink: #0f0f0f;
+
+  /* Derived surfaces: one step at a time from the ground */
+  --bg: var(--p-bg);
+  --bg-sunken: #0a0a0a;          /* the nav rail */
+  --surface: var(--p-surface);   /* panels, dialogs */
+  --surface-2: #222222;          /* hovered rows, inputs */
+  --ink: #f4f4f2;                /* text people read: 17:1 on --bg */
+  --ink-2: #c8c8c4;              /* secondary text: 11:1 */
+  --muted: var(--p-muted);       /* labels, meta only: 6:1 */
+  --line: rgb(255 255 255 / 0.09);        /* the one hairline */
+  --line-strong: rgb(255 255 255 / 0.16); /* control borders, hovered cards */
+
+  /* Action: the accent drives the one filled button, focus and the current-page bar */
+  --action: var(--p-accent);
+  --action-ink: var(--p-accent-ink);
+  --action-hover: #bdd987;       /* accent stepped 14% toward the ground */
+  --danger: #f26d6d;
+  --danger-ink: #1a0a0a;
+  --danger-soft: rgb(242 109 109 / 0.12);
+
+  /* Status colours: every Activity value. Always shown with its text label. No violet (hue 270-330). */
+  --act-idle: #8f8f8f;
+  --act-thinking: #8ab4f8;
+  --act-coding: #9be7a1;
+  --act-reading: #7dd3c0;
+  --act-researching: #7cc7e8;
+  --act-testing: #f0d878;
+  --act-debugging: #f2a65a;
+  --act-communicating: #6fb6ff;
+  --act-meeting: #f28dab;
+  --act-awaiting-approval: #f5c451;
+  --act-blocked: #f07c5a;
+  --act-rate-limited: #e8b04a;
+  --act-provider-unreachable: #e8b04a;
+  --act-completed: #8fd694;
+  --act-failed: #f26d6d;
+  --act-offline: #5c5c5c;
+
+  /* Simulated work (test-mode mock agents, later the demo company): the SIMULATED badge and test-mode chip */
+  --simulated: var(--act-rate-limited);
+
+  /* Feed rows: who or what produced an event. Always an icon and a text label too. */
+  --feed-user: var(--action);              /* the CEO (you) */
+  --feed-agent: var(--act-communicating);  /* an employee speaking */
+  --feed-tool: var(--act-reading);         /* an employee using a tool */
+  --feed-system: var(--muted);             /* the server: tasks, approvals, limits */
+
+  /* Charts: usage kinds. Measured is solid, estimated is hatched, so the kind never rests on colour alone. Validated for the dark surface. */
+  --viz-measured: #5a93e6;
+  --viz-estimated: #d9822b;
+
+  /* Type */
+  --font-text: "Host Grotesk Variable", "Host Grotesk", system-ui, sans-serif;
+  --font-display: var(--font-text);
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --t-label: 13px;   /* labels, chips, table heads; nothing smaller */
+  --t-small: 14px;   /* table cells, nav words, meta */
+  --t-body: 15px;    /* controls, form fields */
+  --t-read: 16px;    /* text people read: descriptions, empty states */
+  --t-h3: 18px;      /* panel titles */
+  --t-h2: 22px;      /* dialog titles */
+  --t-h1: 28px;      /* page titles */
+
+  /* Spacing scale: 4 8 12 16 24 32 48 64 96 128 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* Radius: sharp */
+  --r-sm: 4px;   /* controls, chips */
+  --r-md: 6px;   /* panels, table frame */
+  --r-lg: 8px;   /* dialogs */
+
+  /* Sizes */
+  --ctl-h: 40px;     /* buttons and fields */
+  --topbar-h: 64px;
+  --nav-w: 232px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-enter: cubic-bezier(.22, 1, .36, 1);
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-panel: 200ms;
+  --m-close: 120ms;
+  --m-live: 2.4s;
+}

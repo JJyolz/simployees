@@ -1,0 +1,16 @@
+node_modules
+data
+dist
+.env
+tests/e2e/test-results
+playwright-report
+.superpowers/
+.impeccable/
+*.log
+coverage/
+# trailer reference images (still show the old logo); kept on this computer only
+marketing/
+# brand artwork stays private to the owner
+apps/web/public/brand/
+apps/web/public/favicon.svg
+scripts/brand/

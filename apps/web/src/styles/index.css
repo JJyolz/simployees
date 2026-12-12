@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Tailwind reads the tokens; components never use raw colours. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-action: var(--action);
+  --color-action-ink: var(--action-ink);
+  --color-action-hover: var(--action-hover);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-mono);
+  --text-label: var(--t-label);
+  --text-small: var(--t-small);
+  --text-body: var(--t-body);
+  --text-read: var(--t-read);
+  --text-h3: var(--t-h3);
+  --text-h2: var(--t-h2);
+  --text-h1: var(--t-h1);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --ease-ui: var(--ease);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: var(--t-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    margin: 0;
+  }
+  /* The one focus ring: 2px in the action colour, 2px off the control, never animated. */
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 2px;
+    transition: none;
+  }
+  /* Equal page edges whether or not a page scrolls; a quiet scrollbar. */
+  main { scrollbar-gutter: stable; }
+  * { scrollbar-color: rgb(255 255 255 / 0.16) transparent; }
+  ::selection { background: rgb(218 250 156 / 0.28); }
+}
+
+/* Buttons: the hover steps 1px up, the press sinks 1px and scales .985 (fine pointers only). */
+.btn {
+  transition:
+    background-color var(--m-out) var(--ease),
+    border-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease),
+    transform var(--m-out) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in);
+  }
+  .btn:not(:disabled):active {
+    transform: translateY(1px) scale(.985);
+    transition-duration: var(--m-press);
+  }
+}
+
+/* Rows answer the pointer with a colour step only. */
+.row-hover { transition: background-color var(--m-out) var(--ease); }
+.row-hover:hover { background: var(--surface-2); transition-duration: var(--m-in); }
+
+/* Dialog: fades with a 6px drop in 200ms, closes in 120ms. Centring uses the `translate` property
+   (Tailwind), so the keyframes move `transform` only by the drop; the two compose. */
+@keyframes dlg-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes dlg-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.dlg-overlay[data-state="open"] { animation: fade-in var(--m-panel) var(--ease); }
+.dlg-overlay[data-state="closed"] { animation: fade-out var(--m-close) var(--ease); }
+.dlg-content[data-state="open"] { animation: dlg-in var(--m-panel) var(--ease-enter); }
+.dlg-content[data-state="closed"] { animation: dlg-out var(--m-close) var(--ease); }
+
+/* The inspector slides in 16px from the right edge and fades; nothing else moves. */
+@keyframes sheet-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes sheet-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(16px); } }
+.sheet-content[data-state="open"] { animation: sheet-in var(--m-panel) var(--ease-enter); }
+.sheet-content[data-state="closed"] { animation: sheet-out var(--m-close) var(--ease); }
+
+/* Toasts rise 6px once. */
+@keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.toast { animation: toast-in var(--m-panel) var(--ease-enter); }
+
+/* Live sign: the dot stays still, a ring grows and fades (only on working activities). */
+@keyframes live-ring { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+.live-ring { animation: live-ring var(--m-live) linear infinite; }
+
+/* The shell's one light: a faint lime-to-cool glow at the top of the work area. */
+.shell-light {
+  background:
+    radial-gradient(1100px 380px at 18% -140px, rgb(218 250 156 / 0.055), transparent 70%),
+    radial-gradient(900px 340px at 90% -160px, rgb(138 180 248 / 0.05), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+  .live-ring { display: none; }
+}

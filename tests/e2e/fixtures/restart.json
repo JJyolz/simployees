@@ -1,0 +1,17 @@
+{
+  "_owners": { "note": "Used only by m7-restart.spec.ts, which starts its own server. Rhea asks for approval and waits; Soren is mid-turn for two minutes." },
+  "Rhea": [
+    [
+      { "delayMs": 200 },
+      { "tool": "write_file", "args": { "path": "plan.md", "content": "# Plan\n" } },
+      { "text": "Wrote plan.md." }
+    ]
+  ],
+  "Soren": [
+    [
+      { "text": "Working on it, this will take a while." },
+      { "delayMs": 120000 },
+      { "text": "Finished." }
+    ]
+  ]
+}
